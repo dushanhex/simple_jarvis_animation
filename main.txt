@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>J.A.R.V.I.S.</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000d1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #00cfff;
+      overflow: hidden;
+    }
+
+    .hud {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Rotating rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 200, 255, 0.4);
+    }
+
+    .ring-1 {
+      width: 300px; height: 300px;
+      border-color: rgba(0, 200, 255, 0.25);
+      animation: spin 8s linear infinite;
+    }
+    .ring-2 {
+      width: 240px; height: 240px;
+      border-color: rgba(0, 180, 255, 0.35);
+      animation: spin 5s linear infinite reverse;
+    }
+    .ring-3 {
+      width: 180px; height: 180px;
+      border-color: rgba(0, 220, 255, 0.45);
+      animation: spin 3s linear infinite;
+    }
+
+    /* Dot on each ring */
+    .ring::before {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #00e5ff;
+      border-radius: 50%;
+      top: -3px; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px #00e5ff;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Arc reactor core */
+    .core {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #00d8ff 35%, #0077cc 70%, #001833 100%);
+      box-shadow: 0 0 20px #00c8ff, 0 0 50px #0066cc44;
+      animation: pulse 2s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10;
+    }
+
+    .core-inner {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #aaf0ff 60%);
+      animation: pulse 2s ease-in-out infinite 0.4s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.07); }
+    }
+
+    /* Labels */
+    .label-top, .label-bottom {
+      position: absolute;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgba(0, 200, 255, 0.6);
+      text-transform: uppercase;
+    }
+    .label-top    { top: 12px; }
+    .label-bottom { bottom: 12px; animation: blink 3s steps(1) infinite; }
+
+    @keyframes blink {
+      0%, 89% { opacity: 0.6; }
+      90%, 100% { opacity: 0; }
+    }
+
+    /* Corner brackets */
+    .corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: rgba(0, 200, 255, 0.5);
+      border-style: solid;
+    }
+    .tl { top: 0; left: 0;  border-width: 1px 0 0 1px; }
+    .tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+    .bl { bottom: 0; left: 0;  border-width: 0 0 1px 1px; }
+    .br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+    /* Scan line */
+    .scan {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0,200,255,0.3), transparent);
+      animation: scan 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan {
+      0%   { top: 0; }
+      100% { top: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scan"></div>
+
+  <div class="hud">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <span class="label-top">J.A.R.V.I.S.</span>
+
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+
+    <div class="core">
+      <div class="core-inner"></div>
+    </div>
+
+    <span class="label-bottom">SYSTEM ONLINE</span>
+  </div>
+
+</body>
+</html>
